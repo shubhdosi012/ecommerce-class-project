@@ -10,7 +10,13 @@ export function isProductArray(value: unknown): value is Product[] {
 
   const ids = new Set<string>();
   return value.every((entry: unknown) => {
-    if (typeof entry !== "object" || entry === null || Array.isArray(entry)) return false;
+    if (
+      typeof entry !== "object" ||
+      entry === null ||
+      Array.isArray(entry)
+    ) {
+      return false;
+    }
     const item = entry as Record<string, unknown>;
 
     return (
@@ -39,7 +45,13 @@ export function isCartArray(value: unknown): value is CartLine[] {
   return (
     Array.isArray(value) &&
     value.every((entry: unknown) => {
-      if (typeof entry !== "object" || entry === null || Array.isArray(entry)) return false;
+      if (
+        typeof entry !== "object" ||
+        entry === null ||
+        Array.isArray(entry)
+      ) {
+        return false;
+      }
       const item = entry as Record<string, unknown>;
       return (
         typeof item.id === "string" &&
@@ -56,7 +68,10 @@ export function isCartArray(value: unknown): value is CartLine[] {
  * Keep restored cart data in sync with current products and stock.
  * Duplicate lines are merged and quantities are capped to available stock.
  */
-export function normalizeCart(lines: CartLine[], products: Product[]): CartLine[] {
+export function normalizeCart(
+  lines: CartLine[],
+  products: Product[],
+): CartLine[] {
   const productsById = new Map(products.map((product) => [product.id, product]));
   const quantitiesById = new Map<string, number>();
 
@@ -72,7 +87,10 @@ export function normalizeCart(lines: CartLine[], products: Product[]): CartLine[
     }
 
     const previousQuantity = quantitiesById.get(line.id) ?? 0;
-    quantitiesById.set(line.id, Math.min(product.stock, previousQuantity + line.qty));
+    quantitiesById.set(
+      line.id,
+      Math.min(product.stock, previousQuantity + line.qty),
+    );
   }
 
   return Array.from(quantitiesById, ([id, qty]) => ({ id, qty }));
