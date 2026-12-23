@@ -72,7 +72,9 @@ export function normalizeCart(
   lines: CartLine[],
   products: Product[],
 ): CartLine[] {
-  const productsById = new Map(products.map((product) => [product.id, product]));
+  const productsById = new Map(
+    products.map((product) => [product.id, product]),
+  );
   const quantitiesById = new Map<string, number>();
 
   for (const line of lines) {
