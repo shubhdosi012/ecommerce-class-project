@@ -24,11 +24,11 @@ describe("saved storefront data", () => {
       isProductArray([{ ...product, price: Number.POSITIVE_INFINITY }]),
     ).toBe(false);
     expect(isProductArray([{ ...product, stock: -2 }])).toBe(false);
-    expect(isProductArray([{ ...product, category: "Unknown" }])).toBe(false);
     expect(
-      isProductArray([
-        { ...product, stock: Number.MAX_SAFE_INTEGER + 1 },
-      ]),
+      isProductArray([{ ...product, category: "Unknown" }]),
+    ).toBe(false);
+    expect(
+      isProductArray([{ ...product, stock: Number.MAX_SAFE_INTEGER + 1 }]),
     ).toBe(false);
     expect(
       isProductArray([{ ...product, name: "Duplicate ID" }, product]),
@@ -59,9 +59,10 @@ describe("saved storefront data", () => {
 
   it("removes items that are out of stock", () => {
     expect(
-      normalizeCart([{ id: "product-1", qty: 1 }], [
-        { ...product, stock: 0 },
-      ]),
+      normalizeCart(
+        [{ id: "product-1", qty: 1 }],
+        [{ ...product, stock: 0 }],
+      ),
     ).toEqual([]);
   });
 
